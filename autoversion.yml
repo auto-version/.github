@@ -1,0 +1,26 @@
+version:
+  out: "$major.$minor.$patch"
+  label: "version:$type" # can be onyl "$type" without version:
+  type:
+    major: major # breaking
+    minor: minor # refactor
+    patch: patch # fix
+
+policies:
+  sources:
+    - issue_label # closing issues labels. max n
+    - pr_label # current PR labels. max 1
+  allow_no_version_change: false # for PR open CI workflow, throws an error
+  # accumulate_changes: false, for future, allow user to accumulate changes when closing most issues.
+  # write, for future, allow user to write/update files in the same PR, like, sync package.json version
+
+release:
+  target: default_branch
+  strategy: TAG
+  label: "release" # stable, LTS, etc.
+  out: "v$version"
+
+prerelease:
+  label: "prerelease" # releasecandidate, ...
+  identifier: rc
+  out: "$version-$rcid.$rccod"
